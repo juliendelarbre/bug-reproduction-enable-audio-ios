@@ -1,5 +1,10 @@
 # bug-reproduction-enable-audio-ios
 
+This repository demonstrates a crash on **iOS** when using the Flutter `camera` plugin with  
+`enableAudio = false` and no `NSMicrophoneUsageDescription` in `Info.plist`.
+
+---
+
 ### Description  
 
 In the iOS implementation of audio setup, the guard condition currently reads:
@@ -39,14 +44,21 @@ guard mediaSettings.enableAudio && !isAudioSetup else { return }
 
 This ensures setup runs **only if audio is enabled and not already set up**.
 
+- 📄 **Affected file**:  
+[  [`camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift`](camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift)](https://github.com/flutter/packages/blob/main/packages/camera/camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift)
+
+- 🔗 **Proposed correction (commit)**:  
+  [0635db4bd429d41e74e4df759dcbb53c7f484c7e](https://github.com/juliendelarbre/packages/commit/0635db4bd429d41e74e4df759dcbb53c7f484c7e)
+
 ---
 
 ### Steps to Reproduce  
 
-1. Create a Flutter project targeting iOS.  
-2. Do **not** add `NSMicrophoneUsageDescription` to `Info.plist` (so microphone permission is missing).  
-3. Disable audio via `mediaSettings.enableAudio = false`.  
-4. Request a video recording.  
+1. Clone this repository.  
+2. Run the app on **iOS**.  
+3. Ensure you **do not** add `NSMicrophoneUsageDescription` to `ios/Runner/Info.plist`.  
+4. Tap the **Record** button.  
+5. The app crashes because audio setup is incorrectly attempted despite `enableAudio = false`.
 
 ---
 
@@ -61,4 +73,4 @@ This ensures setup runs **only if audio is enabled and not already set up**.
 
 - `platform-ios`  
 - `bug`  
-- `camera_avfoundation`  
+- `camera_avfoundation` 
