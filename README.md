@@ -44,8 +44,8 @@ guard mediaSettings.enableAudio && !isAudioSetup else { return }
 
 This ensures setup runs **only if audio is enabled and not already set up**.
 
-- 📄 **Affected file**:  
-[  [`camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift`](camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift)](https://github.com/flutter/packages/blob/main/packages/camera/camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift)
+- 📄 **Affected file**:
+[`camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift`](https://github.com/flutter/packages/blob/main/packages/camera/camera_avfoundation/ios/camera_avfoundation/Sources/camera_avfoundation/DefaultCamera.swift)
 
 - 🔗 **Proposed correction (commit)**:  
   [0635db4bd429d41e74e4df759dcbb53c7f484c7e](https://github.com/juliendelarbre/packages/commit/0635db4bd429d41e74e4df759dcbb53c7f484c7e)
